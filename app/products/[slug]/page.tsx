@@ -63,7 +63,7 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
       </nav>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-2">
-        <ProductGallery imageUrl={product.imageUrl} name={product.name} />
+        <ProductGallery imageUrl={product.imageUrl} images={product.images} name={product.name} />
 
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-primary-light px-4 py-1.5 text-xs font-bold text-primary-dark">

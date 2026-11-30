@@ -18,11 +18,15 @@ type Product = {
   category: string;
   price: number | null;
   imageUrl: string | null;
+  images: string[] | null;
   sizes: string[] | null;
   featured: boolean;
   available: boolean;
   stock: number;
   description: string | null;
+  shortDescription: string | null;
+  ingredients: string | null;
+  feedingGuide: string | null;
 };
 
 type OrderRow = {
@@ -56,9 +60,12 @@ const EMPTY_FORM = {
   name: "",
   category: "dry",
   price: "",
-  imageUrl: "",
+  imagesText: "",
   sizes: "",
   description: "",
+  shortDescription: "",
+  ingredients: "",
+  feedingGuide: "",
   featured: false,
   available: true,
   stock: "0",
@@ -175,9 +182,13 @@ export default function AdminPanel() {
       name: productForm.name,
       category: productForm.category,
       price: productForm.price === "" ? null : productForm.price,
-      imageUrl: productForm.imageUrl,
+      imageUrl: productForm.imagesText.split(/\r?\n/).map((u) => u.trim()).filter(Boolean)[0] ?? "",
+      images: productForm.imagesText.split(/\r?\n/).map((u) => u.trim()).filter(Boolean).slice(1),
       sizes: productForm.sizes.split("،").map((s) => s.trim()).filter(Boolean).join(","),
       description: productForm.description,
+      shortDescription: productForm.shortDescription,
+      ingredients: productForm.ingredients,
+      feedingGuide: productForm.feedingGuide,
       featured: productForm.featured,
       available: productForm.available,
       stock: Number(productForm.stock) || 0,
@@ -410,12 +421,25 @@ export default function AdminPanel() {
                   <input id="prod-size" dir="rtl" value={productForm.sizes} onChange={(e) => setProductForm((f) => ({ ...f, sizes: e.target.value }))} className={`${inputClass} mt-1.5`} placeholder="الصغير، المتوسط، الكبير" />
                 </div>
                 <div>
-                  <label htmlFor="prod-image" className="block text-xs font-bold text-ink">رابط الصورة (اختياري)</label>
-                  <input id="prod-image" dir="ltr" type="url" value={productForm.imageUrl} onChange={(e) => setProductForm((f) => ({ ...f, imageUrl: e.target.value }))} className={`${inputClass} mt-1.5 text-left`} placeholder="/images/product-dry.png" />
+                  <label htmlFor="prod-images" className="block text-xs font-bold text-ink">روابط الصور (رابط في كل سطر، الأول هو الرئيسي، حتى 8 صور)</label>
+                  <textarea id="prod-images" dir="ltr" rows={4} value={productForm.imagesText} onChange={(e) => setProductForm((f) => ({ ...f, imagesText: e.target.value }))} className="mt-1.5 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-left text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder={"https://example.com/1.jpg\nhttps://example.com/2.jpg"} />
+                  <p className="mt-1 text-xs text-muted">لتقليل الصور احذف سطرها. إذا بقيت صورة واحدة لا تظهر الصور المصغّرة.</p>
                 </div>
                 <div>
-                  <label htmlFor="prod-description" className="block text-xs font-bold text-ink">الوصف</label>
-                  <textarea id="prod-description" rows={3} value={productForm.description} onChange={(e) => setProductForm((f) => ({ ...f, description: e.target.value }))} className="mt-1.5 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="[وصف المنتج]" />
+                  <label htmlFor="prod-short" className="block text-xs font-bold text-ink">وصف مختصر (يظهر تحت اسم المنتج)</label>
+                  <textarea id="prod-short" rows={2} value={productForm.shortDescription} onChange={(e) => setProductForm((f) => ({ ...f, shortDescription: e.target.value }))} className="mt-1.5 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="لمن يناسب المنتج وأهم ميزة فيه" />
+                </div>
+                <div>
+                  <label htmlFor="prod-description" className="block text-xs font-bold text-ink">الوصف الكامل</label>
+                  <textarea id="prod-description" rows={3} value={productForm.description} onChange={(e) => setProductForm((f) => ({ ...f, description: e.target.value }))} className="mt-1.5 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="وصف تفصيلي للمنتج" />
+                </div>
+                <div>
+                  <label htmlFor="prod-ingredients" className="block text-xs font-bold text-ink">المكوّنات</label>
+                  <textarea id="prod-ingredients" rows={3} value={productForm.ingredients} onChange={(e) => setProductForm((f) => ({ ...f, ingredients: e.target.value }))} className="mt-1.5 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="مثال: سلمون، أرز، زيت سمك..." />
+                </div>
+                <div>
+                  <label htmlFor="prod-feeding" className="block text-xs font-bold text-ink">دليل التغذية</label>
+                  <textarea id="prod-feeding" rows={3} value={productForm.feedingGuide} onChange={(e) => setProductForm((f) => ({ ...f, feedingGuide: e.target.value }))} className="mt-1.5 w-full rounded-2xl border border-line bg-bg px-4 py-3 text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" placeholder="الكمية اليومية حسب وزن القطة وعمرها" />
                 </div>
                 <label className="flex items-center gap-2 text-sm font-bold text-ink">
                   <input
@@ -509,9 +533,12 @@ export default function AdminPanel() {
                                   name: p.name,
                                   category: p.category,
                                   price: p.price === null ? "" : String(p.price),
-                                  imageUrl: p.imageUrl ?? "",
+                                  imagesText: [p.imageUrl, ...(p.images ?? [])].filter(Boolean).join("\n"),
                                   sizes: (p.sizes ?? []).join("، "),
                                   description: p.description ?? "",
+                                  shortDescription: p.shortDescription ?? "",
+                                  ingredients: p.ingredients ?? "",
+                                  feedingGuide: p.feedingGuide ?? "",
                                   featured: p.featured,
                                   available: p.available,
                                   stock: String(p.stock),
