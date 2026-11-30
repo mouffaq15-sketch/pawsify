@@ -78,6 +78,13 @@ export const newsletterSubscribers = pgTable("newsletter_subscribers", {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
 });
 
+export const whatsappSubscribers = pgTable("whatsapp_subscribers", {
+  id: serial("id").primaryKey(),
+  phone: text("phone").notNull().unique(), // صيغة دولية بلا +، مثل 9647711442667
+  welcomeStatus: text("welcome_status").notNull().default("pending"), // pending | sent | failed | skipped
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
+});
+
 export const contactMessages = pgTable("contact_messages", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
@@ -93,3 +100,4 @@ export type ShippingZone = typeof shippingZones.$inferSelect;
 export type WholesaleInquiry = typeof wholesaleInquiries.$inferSelect;
 export type ContactMessage = typeof contactMessages.$inferSelect;
 export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
+export type WhatsappSubscriber = typeof whatsappSubscribers.$inferSelect;

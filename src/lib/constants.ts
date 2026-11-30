@@ -44,14 +44,12 @@ export const ORDER_STATUSES = [
 export const orderStatusLabel = (id: string): string =>
   ORDER_STATUSES.find((s) => s.id === id)?.label ?? id;
 
-export const INQUIRY_STATUSES = [
-  { id: "new", label: "جديد" },
-  { id: "contacted", label: "تم التواصل" },
-  { id: "closed", label: "مغلق" },
-] as const;
+export const STORE_EMAIL = "hello.pawslfy@gmail.com";
+export const STORE_INSTAGRAM = "pawslfy";
+export const STORE_INSTAGRAM_URL = "https://instagram.com/pawslfy";
+export const STORE_TAGLINE = "Pawsify متجر متخصص بالقطط: طعام ومستلزمات مختارة بعناية لتناسب قطتك، مع توصيل إلى جميع محافظات العراق.";
 
-export const inquiryStatusLabel = (id: string): string =>
-  INQUIRY_STATUSES.find((s) => s.id === id)?.label ?? id;
-
-export const STORE_EMAIL_PLACEHOLDER = "[البريد الإلكتروني]";
-export const STORE_PHONE_PLACEHOLDER = "[رقم الهاتف]";
+// رقم هاتف المتجر (للعرض وللاتصال المباشر وواتساب)
+export const STORE_PHONE = "07711442667";
+export const STORE_PHONE_TEL = "+9647711442667";
+export const STORE_PHONE_WA = "9647711442667";

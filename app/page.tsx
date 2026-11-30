@@ -7,6 +7,7 @@ import { products } from "@/db/schema";
 import { CATEGORIES } from "@/lib/constants";
 import { ProductCard } from "@/components/ProductCard";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { WhatsAppForm } from "@/components/WhatsAppForm";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +15,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "الرئيسية",
   description:
-    "متجر Pawsify لبيع طعام القطط بالمفرد والجملة مع توصيل إلى جميع محافظات العراق.",
+    "متجر Pawsify لبيع طعام ومستلزمات القطط مع توصيل إلى جميع محافظات العراق.",
 };
 
 const CATEGORY_ICONS: Record<string, typeof Package> = {
@@ -51,7 +52,7 @@ export default async function HomePage() {
               وراحة بال تستحقّها
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-muted lg:mx-0">
-              [جملة تعريفية عن المتجر: ما الذي تقدّمه ولماذا يثق بك أصحاب القطط]
+              متجر متخصص بالقطط فقط: طعام ومستلزمات مختارة بعناية لتناسب قطتك، مع توصيل إلى جميع محافظات العراق.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
               <Link
@@ -138,7 +139,7 @@ export default async function HomePage() {
         </div>
         {featured.length === 0 && (
           <p className="mt-6 rounded-3xl border border-dashed border-line bg-white p-8 text-center text-muted">
-            [لا توجد منتجات مضافة بعد — أضِف المنتجات من لوحة التحكم]
+            سنضيف منتجات جديدة قريباً.
           </p>
         )}
       </section>
@@ -153,17 +154,17 @@ export default async function HomePage() {
             {
               icon: ShieldCheck,
               title: "جودة موثوقة",
-              desc: "[جملة عن معايير اختيار المنتجات]",
+              desc: "نختار منتجاتنا بعناية لتناسب احتياجات قطتك.",
             },
             {
               icon: Truck,
               title: "توصيل لباب البيت",
-              desc: "[مناطق ومدة التوصيل]",
+              desc: "نوصّل إلى جميع محافظات العراق، وتُحدَّد التكلفة والمدة حسب المحافظة.",
             },
             {
               icon: HeartHandshake,
               title: "دعم ومساعدة",
-              desc: "[طريقة التواصل وأوقات الدعم]",
+              desc: "تواصل معنا بالاتصال أو عبر إنستغرام أو البريد الإلكتروني.",
             },
           ].map(({ icon: Icon, title, desc }) => (
             <div key={title} className="rounded-3xl border border-line bg-bg p-6 text-center">
@@ -181,10 +182,14 @@ export default async function HomePage() {
       <section className="mt-16 rounded-[2.5rem] bg-primary px-6 py-12 text-white" aria-labelledby="newsletter-heading">
         <div className="mx-auto max-w-3xl text-center">
           <h2 id="newsletter-heading" className="text-3xl font-black">
-            اشترك ليصلك كل جديد
+            وصّلنا رقمك ويوصلك كل عرض جديد
           </h2>
-          <p className="mt-2 text-white/85">[وصف قصير للمشترك: عروض، نصائح تغذية...]</p>
+          <p className="mt-2 text-white/85">اكتب رقم الواتساب وتصلك عروضنا وإضافاتنا الجديدة مباشرة.</p>
           <div className="mt-6">
+            <WhatsAppForm />
+          </div>
+          <div className="mt-8 border-t border-white/20 pt-6">
+            <p className="mb-3 text-sm font-bold text-white/85">أو اشترك عبر البريد الإلكتروني</p>
             <NewsletterForm />
           </div>
         </div>

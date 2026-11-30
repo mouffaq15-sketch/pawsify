@@ -14,7 +14,6 @@ export async function POST(req: NextRequest) {
     const governorate = String(body?.governorate ?? "").trim();
     const area = String(body?.area ?? "").trim();
     const landmark = String(body?.landmark ?? "").trim();
-    const paymentMethod = String(body?.paymentMethod ?? "").trim();
     const notes = String(body?.notes ?? "").trim();
 
     const itemsRaw: unknown[] = Array.isArray(body?.items) ? body.items : [];
@@ -41,9 +40,6 @@ export async function POST(req: NextRequest) {
     if (!customerName) errors.customerName = "يرجى إدخال الاسم";
     if (!phone || phone.replace(/\D/g, "").length < 8) errors.phone = "يرجى إدخال رقم هاتف صحيح";
     if (!GOVERNORATES.some((g) => g === governorate)) errors.governorate = "يرجى اختيار محافظة صحيحة";
-    if (customerName.length > 120 || area.length > 200 || landmark.length > 200 || notes.length > 1000 || paymentMethod.length > 100 || phone.length > 30) {
-      errors.general = "أحد الحقول أطول من المسموح";
-    }
     if (invalidItems) errors.items = "يرجى مراجعة المنتجات والكميات في السلة";
 
     if (Object.keys(errors).length > 0) {
@@ -65,10 +61,6 @@ export async function POST(req: NextRequest) {
       }
       if (!product.available) {
         errors.items = `المنتج «${product.name}» نفذ مخزونه حالياً ولن يُرسل`;
-        break;
-      }
-      if (product.price === null) {
-        errors.items = `المنتج «${product.name}» غير متاح للطلب حالياً (السعر غير محدد)`;
         break;
       }
       // Use the server's current price, never the client payload's price
@@ -100,7 +92,6 @@ export async function POST(req: NextRequest) {
       governorate,
       area: area || null,
       landmark: landmark || null,
-      paymentMethod: paymentMethod || null,
       notes: notes || null,
       items,
       subtotal,

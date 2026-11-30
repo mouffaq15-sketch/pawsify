@@ -6,8 +6,6 @@ import { products } from "@/db/schema";
 import { CATEGORIES } from "@/lib/constants";
 import { ProductCard } from "@/components/ProductCard";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "متجر طعام القطط",
   description: "تصفح طعام القطط الجاف والرطب والمكافآت ومستلزمات القطط.",

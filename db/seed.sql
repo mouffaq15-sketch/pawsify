@@ -1,4 +1,4 @@
--- Apply after `npx drizzle-kit migrate` on a NEW, EMPTY database.
+-- Apply after `npx drizzle-kit push` on a NEW, EMPTY database.
 -- Safe to rerun: it does not overwrite products, prices, or shipping data edited in admin.
 INSERT INTO shipping_zones (governorate, cost, duration) VALUES
   ('بغداد', NULL, NULL), ('البصرة', NULL, NULL), ('نينوى', NULL, NULL),

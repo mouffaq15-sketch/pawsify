@@ -2,16 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ChevronLeft, ArrowLeft } from "lucide-react";
-import { and, eq, ne } from "drizzle-orm";
+import { and, eq, inArray, ne } from "drizzle-orm";
 import { db } from "@/db";
 import { products } from "@/db/schema";
 import { categoryName } from "@/lib/constants";
+import { slugCandidates } from "@/lib/slug";
 import { ProductGallery } from "@/components/ProductGallery";
 import { PurchasePanel } from "@/components/PurchasePanel";
 import { ProductTabs } from "@/components/ProductTabs";
 import { ProductCard } from "@/components/ProductCard";
-
-export const dynamic = "force-dynamic";
 
 type Params = Promise<{ slug: string }>;
 
@@ -19,7 +18,7 @@ async function getProduct(slug: string) {
   const rows = await db
     .select()
     .from(products)
-    .where(eq(products.slug, slug))
+    .where(inArray(products.slug, slugCandidates(slug)))
     .limit(1);
   return rows[0] ?? null;
 }
@@ -30,7 +29,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!product) return { title: "المنتج غير موجود" };
   return {
     title: product.name,
-    description: product.shortDescription || product.description || "[وصف المنتج]",
+    description: product.shortDescription || product.description || "منتج من متجر Pawsify",
     openGraph: { title: product.name, type: "website" },
   };
 }
@@ -78,9 +77,9 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
           <h1 className="mt-4 text-3xl font-black leading-snug text-ink lg:text-4xl lg:leading-snug">
             {product.name}
           </h1>
-          <p className="mt-3 leading-8 text-muted">
-            {product.shortDescription || "[وصف مختصر للمنتج: لمن يناسب، وأهم ميزة فيه...]"}
-          </p>
+          {product.shortDescription && (
+            <p className="mt-3 leading-8 text-muted">{product.shortDescription}</p>
+          )}
 
           <PurchasePanel product={product} />
         </div>
@@ -107,7 +106,7 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
           </div>
         ) : (
           <p className="mt-6 rounded-3xl border border-dashed border-line bg-white p-8 text-center text-muted">
-            [لا توجد منتجات مشابهة متوفرة حالياً]
+            لا توجد منتجات مشابهة متوفرة حالياً.
           </p>
         )}
       </section>

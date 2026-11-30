@@ -14,9 +14,6 @@ export async function POST(req: NextRequest) {
     if (!name) errors.name = "يرجى إدخال الاسم";
     if (!isValidEmail(email)) errors.email = "يرجى إدخال بريد إلكتروني صحيح";
     if (!message) errors.message = "يرجى كتابة رسالتك";
-    if (name.length > 120) errors.name = "الاسم طويل جداً";
-    if (email.length > 200) errors.email = "البريد طويل جداً";
-    if (message.length > 3000) errors.message = "الرسالة طويلة جداً";
     if (Object.keys(errors).length > 0) {
       return NextResponse.json({ ok: false, errors }, { status: 400 });
     }

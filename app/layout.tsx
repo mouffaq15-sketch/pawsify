@@ -24,15 +24,15 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Pawsify — طعام القطط بالمفرد والجملة",
+    default: "Pawsify — متجر طعام القطط",
     template: "%s | Pawsify",
   },
   description:
-    "متجر Pawsify لبيع طعام القطط بالمفرد وبواسطتنا بالجملة، مع توصيل إلى جميع محافظات العراق.",
-  keywords: ["طعام القطط", "مستلزمات القطط", "الجملة", "Iraq", "Pawsify"],
+    "متجر Pawsify لبيع طعام ومستلزمات القطط مع توصيل إلى جميع محافظات العراق.",
+  keywords: ["طعام القطط", "مستلزمات القطط", "Iraq", "Pawsify"],
   openGraph: {
-    title: "Pawsify — طعام القطط بالمفرد والجملة",
-    description: "متجر لبيع طعام القطط بالمفرد والجملة مع توصيل إلى جميع محافظات العراق.",
+    title: "Pawsify — متجر طعام القطط",
+    description: "متجر لبيع طعام ومستلزمات القطط مع توصيل إلى جميع محافظات العراق.",
     locale: "ar_IQ",
     type: "website",
   },

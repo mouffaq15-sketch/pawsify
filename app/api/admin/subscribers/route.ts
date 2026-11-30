@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { desc } from "drizzle-orm";
 import { db } from "@/db";
-import { contactMessages, newsletterSubscribers } from "@/db/schema";
+import { contactMessages, newsletterSubscribers, whatsappSubscribers } from "@/db/schema";
 import { isAdminRequest } from "@/lib/admin";
 
 export async function GET() {
@@ -9,11 +9,12 @@ export async function GET() {
     return NextResponse.json({ error: "غير مصرّح" }, { status: 401 });
   }
   try {
-    const [subscribers, messages] = await Promise.all([
+    const [subscribers, messages, whatsapp] = await Promise.all([
       db.select().from(newsletterSubscribers).orderBy(desc(newsletterSubscribers.id)).limit(200),
       db.select().from(contactMessages).orderBy(desc(contactMessages.id)).limit(200),
+      db.select().from(whatsappSubscribers).orderBy(desc(whatsappSubscribers.id)).limit(500),
     ]);
-    return NextResponse.json({ subscribers, messages });
+    return NextResponse.json({ subscribers, messages, whatsapp });
   } catch (err) {
     console.error("[api/admin/subscribers GET]", err);
     return NextResponse.json({ error: "تعذّر تحميل البيانات" }, { status: 500 });

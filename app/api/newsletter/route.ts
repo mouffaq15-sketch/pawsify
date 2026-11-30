@@ -7,7 +7,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
     const email = String(body?.email ?? "").trim();
-    if (!isValidEmail(email) || email.length > 200) {
+    if (!isValidEmail(email)) {
       return NextResponse.json({ ok: false, error: "يرجى إدخال بريد إلكتروني صحيح" }, { status: 400 });
     }
     await db

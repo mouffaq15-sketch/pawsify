@@ -26,7 +26,7 @@ export async function PATCH(req: NextRequest) {
     const body = await req.json().catch(() => ({}));
     const id = Number(body?.id);
     const status = String(body?.status ?? "").trim();
-    if (!Number.isSafeInteger(id) || id <= 0) {
+    if (!Number.isFinite(id)) {
       return NextResponse.json({ ok: false, errors: { id: "معرّف غير صالح" } }, { status: 400 });
     }
     if (!ORDER_STATUSES.some((s) => s.id === status)) {

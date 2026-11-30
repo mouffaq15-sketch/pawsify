@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "إتمام الشراء",
-  description: "تأكيد الطلب وتحديد طريقة التوصيل والدفع.",
+  description: "تأكيد الطلب وتحديد عنوان التوصيل.",
 };
 
 export default async function CheckoutPage() {

@@ -6,7 +6,7 @@ import { isAdminRequest } from "@/lib/admin";
 import { CATEGORIES } from "@/lib/constants";
 
 function slugify(name: string): string {
-  return name.trim().toLowerCase().replace(/\s+/g, "-")
+  return name.trim().normalize("NFC").toLowerCase().replace(/\s+/g, "-")
     .replace(/[^\p{L}\p{N}-]/gu, "").replace(/-+/g, "-").replace(/^-|-$/g, "") || "product";
 }
 
