@@ -4,6 +4,7 @@ import { eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { orders, products, shippingZones, type OrderItem } from "@/db/schema";
 import { GOVERNORATES } from "@/lib/constants";
+import { priceForSize } from "@/lib/sizes";
 
 export async function POST(req: NextRequest) {
   try {
@@ -64,7 +65,7 @@ export async function POST(req: NextRequest) {
         break;
       }
       // Use the server's current price, never the client payload's price
-      item.unitPrice = product.price;
+      item.unitPrice = priceForSize(product.sizes, product.price, item.size);
       item.name = product.name;
     }
 
