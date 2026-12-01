@@ -27,6 +27,7 @@ export const products = pgTable("products", {
   feedingGuide: text("feeding_guide"),
   price: integer("price"), // in Iraqi Dinar, null = not set
   imageUrl: text("image_url"),
+  images: jsonb("images").$type<string[]>(),
   sizes: jsonb("sizes").$type<string[]>(),
   featured: boolean("featured").default(false).notNull(),
   available: boolean("available").default(true).notNull(),
