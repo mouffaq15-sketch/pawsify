@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Product } from "@/db/schema";
 import { categoryName } from "@/lib/constants";
 import { formatPrice } from "@/lib/utils";
+import { hasVaryingPrices } from "@/lib/sizes";
 import { Paw } from "./Paw";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -38,6 +39,9 @@ export function ProductCard({ product }: { product: Product }) {
       </h3>
       {!product.available && <p className="mt-1 text-xs font-extrabold text-red-600">المنتج غير متوفر حالياً</p>}
       <p className="mt-auto pt-2 text-sm font-extrabold text-primary">
+       {hasVaryingPrices(product.sizes, product.price) && product.price !== null && (
+          <span className="ml-1 text-xs font-bold text-muted">ابتداءً من</span>
+        )}
         {formatPrice(product.price)}
       </p>
     </Link>
