@@ -31,6 +31,15 @@ function validateInput(raw: unknown, current?: Product): { errors: Record<string
     }
   }
 
+  if (body.images !== undefined || !current) {
+    const input = body.images ?? [];
+    const list = (Array.isArray(input) ? input : String(input).split(/\r?\n/))
+      .map((u) => String(u).trim())
+      .filter((u) => u && /^(https?:\/\/|\/)/.test(u));
+    values.images = [...new Set(list)].slice(0, 8);
+    if (!values.images.length) values.images = null;
+  }
+
   if (body.price !== undefined || !current) {
     const rawPrice = body.price;
     if (rawPrice === null || rawPrice === "" || rawPrice === undefined) {
