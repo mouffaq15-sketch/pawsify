@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { products, type Product } from "@/db/schema";
 import { isAdminRequest } from "@/lib/admin";
 import { CATEGORIES } from "@/lib/constants";
+import { parseSize } from "@/lib/sizes";
 
 function slugify(name: string): string {
   return name.trim().normalize("NFC").toLowerCase().replace(/\s+/g, "-")
