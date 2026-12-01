@@ -6,14 +6,17 @@ import type { Product } from "@/db/schema";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/utils";
 import { STORE_PHONE } from "@/lib/constants";
+import { sizeOptions } from "@/lib/sizes";
 
 export function PurchasePanel({ product }: { product: Product }) {
-  const sizes = product.sizes && product.sizes.length > 0 ? product.sizes : ["الصغير", "المتوسط", "الكبير"];
-  const [size, setSize] = useState<string>(sizes[Math.min(1, sizes.length - 1)]);
+  const options = sizeOptions(product.sizes, product.price);
+  const [size, setSize] = useState<string>(options[0].label);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const { addItem } = useCart();
   const available = product.available !== false;
+
+  const selected = options.find((o) => o.label === size) ?? options[0];
 
   const add = () => {
     if (!available) return;
@@ -21,8 +24,8 @@ export function PurchasePanel({ product }: { product: Product }) {
       {
         slug: product.slug,
         name: product.name,
-        size,
-        unitPrice: product.price,
+        size: selected.label,
+        unitPrice: selected.price,
         image: product.imageUrl,
       },
       qty,
@@ -34,30 +37,30 @@ export function PurchasePanel({ product }: { product: Product }) {
   return (
     <div>
       <div className="flex items-baseline gap-3">
-        <p className="text-3xl font-black text-primary">{formatPrice(product.price)}</p>
+        <p className="text-3xl font-black text-primary">{formatPrice(selected.price)}</p>
         <span className="text-xs font-bold text-muted">شامل الضريبة</span>
       </div>
 
       <h3 className="mt-6 text-base font-extrabold text-ink">اختر الحجم</h3>
       <div className="mt-3 flex flex-wrap gap-3" role="radiogroup" aria-label="الحجم">
-        {sizes.map((s) => {
-          const selected = size === s;
+        {options.map((o) => {
+          const isSelected = selected.label === o.label;
           return (
             <button
-              key={s}
+              key={o.label}
               type="button"
               role="radio"
-              aria-checked={selected}
+              aria-checked={isSelected}
               aria-disabled={!available}
               disabled={!available}
-              onClick={() => setSize(s)}
+              onClick={() => setSize(o.label)}
               className={`rounded-2xl border-2 px-5 py-2.5 text-sm font-bold transition-all focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40 ${
-                selected
+                isSelected
                   ? "border-primary bg-primary-light text-primary-dark"
                   : "border-line bg-white text-ink hover:border-primary/50"
               }`}
             >
-              {s}
+              {o.label}
             </button>
           );
         })}
@@ -128,7 +131,7 @@ export function PurchasePanel({ product }: { product: Product }) {
       <div className="mt-6 text-sm text-muted">
         <div className="flex items-center gap-2 rounded-2xl bg-primary-light/50 px-4 py-3">
           <Package2 className="h-5 w-5 text-primary" />
-          {product.stock > 0 ? `المخزون: ${product.stock.toLocaleString("ar-EG")} قطعة` : "المخزون غير متوفر حالياً"}
+          {available ? "متوفر" : "غير متوفر حالياً"}
         </div>
       </div>
     </div>
