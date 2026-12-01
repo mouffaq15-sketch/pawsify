@@ -70,7 +70,17 @@ function validateInput(raw: unknown, current?: Product): { errors: Record<string
     const input = body.sizes ?? "";
     const sizes = (Array.isArray(input) ? input : String(input).split(/[,،]/))
       .map((s) => String(s).trim()).filter(Boolean);
-    values.sizes = sizes.length ? sizes : null;
+        // الأحجام بصيغة «الحجم=السعر»: نوحّد الصيغة ونجعل سعر المنتج الأساسي = أقل سعر
+    const normalized = sizes.map((entry) => {
+      const parsed = parseSize(entry);
+      return parsed.price === null ? parsed.label : `${parsed.label}=${parsed.price}`;
+    });
+    values.sizes = normalized.length ? normalized : null;
+    const sizePrices = sizes.map((entry) => parseSize(entry).price).filter((p): p is number => p !== null);
+    if (sizePrices.length) {
+      values.price = Math.min(...sizePrices);
+      delete errors.price;
+    }
   }
   if (body.featured !== undefined || !current) values.featured = body.featured === true;
   if (body.available !== undefined || !current) values.available = body.available !== false;
