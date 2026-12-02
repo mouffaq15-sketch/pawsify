@@ -75,10 +75,10 @@ export default async function HomePage() {
             <div className="relative mx-auto max-w-md overflow-hidden rounded-[2rem] bg-white p-4 shadow-xl shadow-primary/10 ring-1 ring-primary-light">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/hero-cat.png"
-                alt="قطة بجانب وعاء طعام"
-                className="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
-              />
+         src="/pawsify-logo.jpg"
+         alt="شعار Pawsify"
+        className="aspect-[4/3] w-full rounded-[1.5rem] object-contain"
+        />
             </div>
           </div>
         </div>
