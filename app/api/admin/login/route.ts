@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { ADMIN_COOKIE, ADMIN_SESSION_SECONDS, createAdminSession } from "@/lib/admin";
+import { clientIp, isRateLimited, TOO_MANY } from "@/lib/rateLimit";
 
 export async function POST(req: NextRequest) {
-  try {
+    try {
+    if (isRateLimited(`login:${clientIp(req)}`, 5, 15 * 60 * 1000)) {
+      return NextResponse.json(TOO_MANY, { status: 429 });
+    }
     const body = await req.json().catch(() => ({}));
     const password = typeof body?.password === "string" ? body.password : "";
     const configured = process.env.ADMIN_PASSWORD;
