@@ -4,7 +4,7 @@ import { eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { orders, products, shippingZones, type OrderItem } from "@/db/schema";
 import { GOVERNORATES } from "@/lib/constants";
-import { priceForSize } from "@/lib/sizes";
+import { sizeOptions } from "@/lib/sizes";
 
 export async function POST(req: NextRequest) {
   try {
