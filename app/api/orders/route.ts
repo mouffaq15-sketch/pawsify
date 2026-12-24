@@ -65,7 +65,12 @@ export async function POST(req: NextRequest) {
         break;
       }
       // Use the server's current price, never the client payload's price
-      item.unitPrice = priceForSize(product.sizes, product.price, item.size);
+            const chosen = sizeOptions(product.sizes, product.price).find((o) => o.label === item.size);
+      if (!chosen) {
+        errors.items = `الحجم المختار للمنتج «${product.name}» غير صالح، يرجى إضافته إلى السلة من جديد`;
+        break;
+      }
+      item.unitPrice = chosen.price;
       item.name = product.name;
     }
 
